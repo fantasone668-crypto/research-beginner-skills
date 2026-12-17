@@ -1,0 +1,2 @@
+Abstract
+This short fictional abstract describes a polymer membrane for water filtration. The membrane flux increased by 20% after surface modification. No methods, figures, or tables are included in this test input. It is used to verify that the preprocessor warns about short text and missing captions instead of inventing a full-paper reading.

@@ -1,0 +1,110 @@
+$ python3 scripts/paper_preprocess.py --help
+usage: paper_preprocess.py [-h] [-o OUTPUT] input
+
+论文文本预处理器：章节切分、图表清单、缩略语与术语候选，生成三遍陪读工作表 Markdown。
+
+positional arguments:
+  input                 论文纯文本文件路径（.txt）
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        输出工作表路径；省略则打印到终端
+
+$ python3 scripts/paper_preprocess.py assets/sample_paper_photoresist.txt -o examples/sample-run/worksheet.md
+已生成陪读工作表：examples/sample-run/worksheet.md
+exit=0
+
+$ python3 scripts/paper_preprocess.py tests/input_abstract_only.txt | head -30
+# 陪读工作表：input_abstract_only.txt
+
+> 本工作表由 paper_preprocess.py 自动生成，是候选清单而非结论。缩略语全称、术语含义、关键数字必须回原文确认后才能写进陪读报告。
+
+## 文本统计
+
+- 字符数：347
+- 行数：2
+- 词数（按空白切分粗估）：53
+- 检出章节：1；图表标题：0；缩略语候选：0
+
+## ⚠️ 文本质量警告
+
+- 文本较短（<3000 字符），可能只有摘要：只能做第一遍，第二、三遍需要全文。
+- 未检出图表标题：可能是纯文本节选、图表为图片未提取，或论文本身无图表。图表讲解需看到原图。
+
+## 章节切分（行号为原文锚点）
+
+| 起始行 | 章节标题 | 行数 |
+|---|---|---|
+| 1 | Abstract | 2 |
+
+## 图表标题清单
+
+未检出图表标题（见上方警告）。
+
+## 缩略语候选表（全称待回原文核实）
+
+未检出缩略语候选。
+
+
+$ python3 scripts/paper_preprocess.py tests/input_empty.txt
+错误：文本为空或过短（0 字符 < 200）。疑似扫描版 PDF 无文本层或提取失败：请换可复制文本版、先 OCR，或粘贴论文文本后重试。不要基于空文本编造陪读内容。
+exit=3
+
+$ python3 scripts/paper_preprocess.py not_exist.txt
+错误：文件不存在：not_exist.txt
+exit=2
+
+===== v1.1 重跑记录（2026-12-17）=====
+
+$ python3 scripts/paper_preprocess.py --help
+usage: paper_preprocess.py [-h] [-o OUTPUT] [--paragraphs] input
+
+论文文本预处理器：章节切分、图表清单、缩略语与术语候选，生成三遍陪读工作表 Markdown。
+
+positional arguments:
+  input                 论文纯文本文件路径（.txt）
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        输出工作表路径；省略则打印到终端
+  --paragraphs          额外输出段落级锚点清单（[章节-P段号] 编号），供陪读报告引用定位到具体段落
+
+$ python3 scripts/paper_preprocess.py assets/sample_paper_photoresist.txt --paragraphs -o examples/sample-run/worksheet.md
+已生成陪读工作表：examples/sample-run/worksheet.md
+exit=0
+$ grep -cE 段落锚点行 examples/sample-run/worksheet.md
+18
+$ sed -n 段落锚点清单节 examples/sample-run/worksheet.md
+## 段落级锚点清单（陪读引用定位到段）
+
+引用格式：结论/数字后标注锚点，如 `[Abstract-P1]`、`[3. Results-P2]`；锚点只定位段落，内容仍须回原文核对。
+
+| 锚点 | 行号 | 段落预览（前 120 字符） |
+|---|---|---|
+| [前置信息-P1] | 1 | [FICTIONAL SAMPLE PAPER - 虚构示例论文，仅用于演示陪读流程。作者、数据、结论均为编造，不对应任何真实研究，请勿引用。] |
+| [前置信息-P2] | 3 | A Water-Soluble Polymer Additive for Reducing Line Edge Roughness in Chemically Amplified Photoresists |
+| [前置信息-P3] | 5–7 | Authors: Sample Author A, Sample Author B (fictional) Journal: Journal of Fictional Materials (fictional), 2026 DOI: not… |
+| [Abstract-P1] | 10 | Line edge roughness (LER) limits pattern quality in advanced photolithography. In this fictional study, we added a water… |
+| [Abstract-P2] | 12 | Keywords: photoresist, line edge roughness, chemically amplified resist, polymer additive |
+| [1. Introduction-P1] | 15 | Photoresist is a light-sensitive polymer film coated on a silicon wafer. After exposure and development, the remaining r… |
+| [1. Introduction-P2] | 16 | Previous fictional studies reduced LER by changing the photoacid generator (PAG) or by extending the post-exposure bake … |
+| [2.1 Resist formulation-P1] | 20 | The base resist was a fictional chemically amplified resist containing a methacrylate copolymer, a photoacid generator (… |
+$ python3 scripts/paper_preprocess.py tests/input_abstract_only.txt --paragraphs（节选）
+## 段落级锚点清单（陪读引用定位到段）
+
+引用格式：结论/数字后标注锚点，如 `[Abstract-P1]`、`[3. Results-P2]`；锚点只定位段落，内容仍须回原文核对。
+
+| 锚点 | 行号 | 段落预览（前 120 字符） |
+|---|---|---|
+| [Abstract-P1] | 2 | This short fictional abstract describes a polymer membrane for water filtration. The membrane flux increased by 20% afte… |
+
+## 图表标题清单
+exit=0
+$ python3 scripts/paper_preprocess.py tests/input_empty.txt --paragraphs
+错误：文本为空或过短（0 字符 < 200）。疑似扫描版 PDF 无文本层或提取失败：请换可复制文本版、先 OCR，或粘贴论文文本后重试。不要基于空文本编造陪读内容。
+exit=3
+$ python3 scripts/paper_preprocess.py not_exist.txt
+错误：文件不存在：not_exist.txt
+exit=2

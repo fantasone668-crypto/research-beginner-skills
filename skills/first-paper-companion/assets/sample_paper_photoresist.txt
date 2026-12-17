@@ -1,0 +1,44 @@
+[FICTIONAL SAMPLE PAPER - 虚构示例论文，仅用于演示陪读流程。作者、数据、结论均为编造，不对应任何真实研究，请勿引用。]
+
+A Water-Soluble Polymer Additive for Reducing Line Edge Roughness in Chemically Amplified Photoresists
+
+Authors: Sample Author A, Sample Author B (fictional)
+Journal: Journal of Fictional Materials (fictional), 2026
+DOI: not provided (fictional sample)
+
+Abstract
+Line edge roughness (LER) limits pattern quality in advanced photolithography. In this fictional study, we added a water-soluble polymer additive, poly(vinyl alcohol) (PVA), to a chemically amplified resist (CAR) formulation and measured how the additive changed LER after extreme ultraviolet (EUV) exposure. With 0.5 wt% PVA, the average LER decreased from 4.8 nm to 3.9 nm, while the required exposure dose increased by 12%. The results suggest a simple formulation route to smoother lines, at the cost of lower sensitivity. All values in this sample are invented for teaching purposes.
+
+Keywords: photoresist, line edge roughness, chemically amplified resist, polymer additive
+
+1. Introduction
+Photoresist is a light-sensitive polymer film coated on a silicon wafer. After exposure and development, the remaining resist pattern transfers the circuit design onto the wafer. As feature sizes shrink below 20 nm, small fluctuations along the line edge become a large fraction of the line width. This fluctuation is called line edge roughness (LER).
+Previous fictional studies reduced LER by changing the photoacid generator (PAG) or by extending the post-exposure bake (PEB) time. However, changing the PAG often reduced sensitivity, and longer PEB caused pattern collapse in narrow lines. In this work, we ask a simpler question: can a small amount of a water-soluble polymer additive smooth the line edge without redesigning the whole resist?
+
+2. Materials and Methods
+2.1 Resist formulation
+The base resist was a fictional chemically amplified resist containing a methacrylate copolymer, a photoacid generator (PAG), and a quencher. Poly(vinyl alcohol) (PVA) was added at 0, 0.25, 0.5, and 1.0 wt% relative to total solids. Each formulation was spin-coated on silicon wafers to a film thickness of 40 nm.
+2.2 Exposure and development
+Films were exposed with a fictional EUV exposure tool at doses from 20 to 40 mJ/cm2. After exposure, wafers received a post-exposure bake (PEB) at 110 degrees Celsius for 60 seconds, followed by development in 2.38 wt% tetramethylammonium hydroxide (TMAH) solution for 30 seconds.
+2.3 Measurement
+Line patterns with a target width of 18 nm were imaged by scanning electron microscopy (SEM). LER was calculated as three times the standard deviation of edge position along a 500 nm line segment. Each condition included 30 lines from three different wafers.
+
+3. Results
+Figure 1 shows the process flow from spin-coating to development. Figure 2 compares LER for the four PVA loadings. Without PVA, the average LER was 4.8 nm. Adding 0.25 wt% PVA reduced LER to 4.3 nm, and 0.5 wt% PVA reduced LER to 3.9 nm. At 1.0 wt% PVA, LER increased again to 4.5 nm, and visible residue appeared between lines.
+Table 1 lists the exposure dose needed to print 18 nm lines. The dose increased from 25 mJ/cm2 without PVA to 28 mJ/cm2 with 0.5 wt% PVA, an increase of 12%. Figure 3 shows SEM images of lines with and without the additive. The lines with 0.5 wt% PVA appear smoother, but the image contrast is lower.
+
+Figure 1. Fictional process flow: spin-coating, EUV exposure, post-exposure bake, and development.
+Figure 2. Line edge roughness (LER) as a function of PVA loading. Error bars show one standard deviation over 30 lines.
+Figure 3. Fictional SEM images of 18 nm lines without PVA (left) and with 0.5 wt% PVA (right).
+Table 1. Exposure dose required to print 18 nm lines at each PVA loading.
+
+4. Discussion
+The authors hypothesize that PVA chains fill small voids near the line edge during development, which smooths the edge. This mechanism is a hypothesis, not direct evidence, because no chemical mapping of the line edge was performed. The increase in LER at 1.0 wt% PVA may result from phase separation between PVA and the base resist polymer.
+Compared with fictional PAG redesign studies, the additive route is simpler but less effective: PAG redesign reported LER values near 3.2 nm, while this work reached 3.9 nm. The main advantage is that the base formulation does not change.
+This study has three limitations. First, only one PVA molecular weight was tested. Second, LER was measured on lines only, not on contact holes or other patterns. Third, long-term stability of the formulation was not evaluated.
+
+5. Conclusion
+Adding 0.5 wt% PVA to a fictional chemically amplified resist reduced LER from 4.8 nm to 3.9 nm, while increasing the required exposure dose by 12%. The approach is simple, but the mechanism remains unproven and the sensitivity cost must be considered. Future work should test other molecular weights and pattern types.
+
+References
+[1] Fictional reference placeholder. This sample contains no real citations.

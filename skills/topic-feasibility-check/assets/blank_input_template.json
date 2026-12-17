@@ -1,0 +1,1 @@
+{"conditions":{"data":"（有没有现成/公开数据，还是要自己测）","equipment":"（能用什么设备/算力，什么用不了）","hours_per_week":0,"skills":"（会什么，什么没接触过）"},"notes":{"data":"（对照 references/feasibility-rubric.md 锚点，写打分依据）","equipment":"","skill":"","time":""},"scores":{"data":3,"equipment":3,"skill":3,"time":3},"topic":"（一句话选题想法，如：用机器学习预测某类材料的某个性能）"}
